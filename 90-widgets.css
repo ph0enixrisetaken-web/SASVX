@@ -1,0 +1,12 @@
+/* ARASAKA STUDY // v3 additions: voice input mic + reminder widget.
+   Kept in a separate late-loaded file (same pattern as 80-fixes.css) so the existing
+   layers stay untouched and this can be reviewed/removed independently. */
+.voice-input-row{display:flex;gap:8px;align-items:stretch}
+.voice-input-row input{flex:1;min-width:0}
+.voice-mic-btn{flex:none;width:44px;padding:0;justify-content:center}
+.voice-mic-btn.listening{color:#fff;background:linear-gradient(135deg,var(--accent),#a5001f);border-color:transparent;animation:voicePulse 1.1s ease-in-out infinite}
+.voice-mic-btn.voice-unsupported{opacity:.35;cursor:not-allowed}
+@keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}50%{box-shadow:0 0 0 9px transparent}}
+.reminder-widget{border-left:3px solid var(--accent2)}
+.reminder-widget .panel-head{margin-bottom:0;padding-bottom:0;border-bottom:0}
+@media(max-width:760px){.reminder-widget .panel-head{flex-direction:column;align-items:stretch}.reminder-widget button{width:100%;justify-content:center}}

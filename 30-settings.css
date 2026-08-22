@@ -1,0 +1,60 @@
+
+/* ===== NEON JAPAN / CORP BROADCAST V5 ===== */
+.jp-main-ribbon{
+  position:relative; z-index:8; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  margin:0 0 12px; padding:8px 14px; overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--accent) 20%,var(--border));
+  background:linear-gradient(90deg,rgba(0,0,0,.38),color-mix(in srgb,var(--accent) 5%,transparent),rgba(0,0,0,.28));
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow:inset 0 0 18px rgba(255,255,255,.015),0 0 22px color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.jp-main-ribbon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(255,255,255,.018) 4px);pointer-events:none}
+.jp-main-ribbon .jp-primary{font:900 11px var(--corp-font);letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 28%,transparent)}
+.jp-main-ribbon .jp-kanji{font:900 15px var(--corp-font);letter-spacing:.14em;color:var(--accent);text-shadow:0 0 14px color-mix(in srgb,var(--accent) 38%,transparent);white-space:nowrap}
+.jp-main-ribbon .jp-side{font:9px var(--mono-font);letter-spacing:.13em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.jp-main-ribbon .jp-led{width:6px;height:6px;background:var(--accent);box-shadow:0 0 10px var(--accent);display:inline-block;margin-right:7px;animation:jpLed 1.2s ease-in-out infinite}
+@keyframes jpLed{50%{opacity:.35;transform:scale(.72)}}
+.jp-main-rails{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.jp-main-rail{position:absolute;top:130px;bottom:34px;width:56px;display:flex;align-items:center;justify-content:center;opacity:.16}
+.jp-main-rail.left{left:6px}.jp-main-rail.right{right:6px}
+.jp-main-rail:before{content:"";position:absolute;inset:0 26px;background:linear-gradient(180deg,transparent,var(--accent),transparent);width:1px;opacity:.28}
+.jp-main-rail .jp-rail-label{writing-mode:vertical-rl;transform:rotate(180deg);font:900 17px var(--corp-font);letter-spacing:.24em;color:var(--accent);text-shadow:0 0 14px color-mix(in srgb,var(--accent) 30%,transparent);white-space:nowrap}
+.jp-main-rail.right .jp-rail-label{transform:rotate(0deg);color:var(--accent2)}
+.jp-main-rail .jp-rail-mini{position:absolute;bottom:18px;font:7px var(--mono-font);letter-spacing:.12em;color:var(--muted);writing-mode:vertical-rl}
+.jp-main-rail.right .jp-rail-mini{transform:rotate(180deg)}
+@media(max-width:1100px){.jp-main-rails{display:none}.jp-main-ribbon{margin-bottom:10px}}
+@media(max-width:620px){.jp-main-ribbon .jp-side{display:none}.jp-main-ribbon{justify-content:center}.jp-main-ribbon .jp-kanji{font-size:13px}}
+
+/* Corporate broadcast plaque inspired by CRT / Japanese cyber terminals. Recolored live via theme variables. */
+.corp-stream .corp-adcard{
+  position:absolute;left:50%;top:-230px;width:260px;height:154px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;
+  padding:12px 12px 10px 74px;
+  border:1px solid color-mix(in srgb,var(--accent) 52%,transparent); border-left:5px solid var(--accent);
+  background:linear-gradient(145deg,rgba(2,4,7,.985),rgba(12,13,17,.90)),repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.018) 5px);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 12px),calc(100% - 12px) 100%,10px 100%,0 calc(100% - 10px));
+  box-shadow:inset 0 0 26px rgba(255,255,255,.025),0 0 30px color-mix(in srgb,var(--accent) 12%,transparent);
+  animation:corpNewsFall 22s linear infinite;
+}
+.corp-stream .corp-adcard:before,.corp-stream .corp-adcard:after{content:"";position:absolute;pointer-events:none}
+.corp-stream .corp-adcard:before{left:7px;top:7px;bottom:7px;width:54px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--accent2) 10%,transparent));border-right:1px solid color-mix(in srgb,var(--accent) 34%,transparent);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.corp-stream .corp-adcard:after{right:7px;top:7px;width:18px;height:18px;border-right:1px solid var(--accent2);border-top:1px solid var(--accent2);box-shadow:inset 0 0 10px color-mix(in srgb,var(--accent2) 10%,transparent)}
+.corp-stream.right .corp-adcard{border-left:1px solid color-mix(in srgb,var(--accent2) 40%,transparent);border-right:5px solid var(--accent2);animation-name:corpNewsFallReverse;box-shadow:inset 0 0 26px rgba(255,255,255,.02),0 0 30px color-mix(in srgb,var(--accent2) 12%,transparent)}
+.corp-adcard .ad-emblem{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;color:var(--accent);filter:drop-shadow(0 0 11px color-mix(in srgb,var(--accent) 42%,transparent))}
+.corp-adcard .ad-emblem svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.corp-adcard .ad-jp{font:900 13px var(--corp-font);color:var(--accent);letter-spacing:.16em;text-shadow:0 0 12px color-mix(in srgb,var(--accent) 34%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.corp-adcard .ad-brand{font:900 10px var(--corp-font);color:#fff;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.corp-adcard .ad-code{font:8px var(--mono-font);color:var(--muted);letter-spacing:.12em;margin-top:2px}
+.corp-adcard .ad-line{height:1px;margin:6px 0 6px;background:linear-gradient(90deg,var(--accent),transparent)}
+.corp-adcard .ad-copy{font:700 8px var(--mono-font);line-height:1.55;letter-spacing:.06em;color:#d9e0e8;text-transform:uppercase}
+.corp-adcard .ad-meta{position:absolute;right:10px;bottom:7px;font:7px var(--mono-font);letter-spacing:.11em;color:var(--accent2);text-transform:uppercase}
+.corp-adcard .ad-scan{position:absolute;left:72px;right:10px;top:6px;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);opacity:.36;animation:adScan 2.6s linear infinite}
+@keyframes adScan{0%{transform:translateY(0);opacity:0}20%{opacity:.45}80%{opacity:.15}100%{transform:translateY(138px);opacity:0}}
+.corp-stream.right .corp-adcard .ad-jp,.corp-stream.right .corp-adcard .ad-brand{color:var(--accent2)}
+.corp-stream.right .corp-adcard .ad-emblem{color:var(--accent2)}
+
+/* Japanese flavor on boot screen */
+#boot-screen .boot-jp-line{font:900 12px var(--corp-font);letter-spacing:.18em;color:var(--accent);text-transform:uppercase;text-align:center;text-shadow:0 0 14px color-mix(in srgb,var(--accent) 30%,transparent);white-space:nowrap}
+#boot-screen .boot-jp-mini{font:8px var(--mono-font);letter-spacing:.12em;color:var(--muted);text-align:center}
+#boot-screen .boot-jp-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--accent2) 30%,transparent);background:rgba(0,0,0,.28);font:8px var(--mono-font);letter-spacing:.1em;color:var(--accent2);text-transform:uppercase}
+#boot-screen .boot-jp-badge i{width:5px;height:5px;background:var(--accent2);box-shadow:0 0 8px var(--accent2);display:inline-block}
+

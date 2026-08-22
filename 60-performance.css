@@ -1,0 +1,20 @@
+
+/* FINAL RADIAL FIX: hover PROFILE reveals a stable, fully clickable menu. */
+.tabs{isolation:isolate;z-index:60;}
+.tabs .tab{pointer-events:auto !important;}
+.tabs .nav-profile{z-index:100 !important;opacity:1 !important;filter:none !important;cursor:pointer;}
+.tabs .tab:nth-child(n+2){width:156px !important;height:78px !important;opacity:0 !important;visibility:hidden;pointer-events:none !important;filter:none !important;
+  transform:translate(-50%,-50%) scale(.68) !important;animation:none !important;transition:opacity .22s ease,visibility 0s linear .22s,transform .26s cubic-bezier(.2,.9,.25,1.1),box-shadow .18s ease,filter .18s ease !important;}
+.tabs.menu-open .tab:nth-child(n+2){opacity:1 !important;visibility:visible !important;pointer-events:auto !important;filter:none !important;
+  transform:translate(-50%,-50%) scale(1) !important;transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.25,1.1),box-shadow .18s ease,filter .18s ease !important;}
+.tabs.menu-open .tab:nth-child(n+2):hover{transform:translate(-50%,-50%) scale(1.09) !important;filter:brightness(1.16) !important;z-index:120 !important;}
+.tabs .nav-profile:hover,.tabs.menu-open .nav-profile{filter:brightness(1.16) saturate(1.12) !important;transform:translate(-50%,-50%) scale(1.07) !important;z-index:130 !important;}
+/* Keep the menu open while the pointer travels from PROFILE to any child button. */
+.tabs.menu-open{pointer-events:auto !important;}
+.tabs.menu-open:before{pointer-events:none !important;}
+/* No rotation while the command wheel is open. */
+.tabs.menu-open .tab:nth-child(n+2){animation:none !important;}
+@media(max-width:740px){
+  .tabs .tab:nth-child(n+2){width:118px !important;height:58px !important;}
+}
+

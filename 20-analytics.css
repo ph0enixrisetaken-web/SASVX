@@ -1,0 +1,115 @@
+
+/* CORPORATE BROADCAST RAILS */
+.corp-stream{
+  position:fixed;top:5.5vh;bottom:5.5vh;width:185px;z-index:5;pointer-events:none;overflow:hidden;
+  opacity:.82;mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 92%,transparent 100%);
+  filter:drop-shadow(0 0 16px color-mix(in srgb,var(--accent) 10%,transparent));
+}
+.corp-stream.left{left:10px}.corp-stream.right{right:10px}
+.corp-stream:before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 30%,transparent) 12%,color-mix(in srgb,var(--accent) 12%,transparent) 88%,transparent);
+  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.corp-stream.right:before{background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent2) 30%,transparent) 12%,color-mix(in srgb,var(--accent2) 12%,transparent) 88%,transparent);}
+.corp-stream .corp-news{
+  position:absolute;left:50%;top:-188px;width:236px;height:132px;
+  transform:translateX(-50%) rotate(-90deg);transform-origin:center;
+  padding:14px 16px 13px 48px;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  border-left:4px solid var(--accent);
+  background:
+    linear-gradient(135deg,rgba(3,5,8,.97),rgba(8,10,13,.88)),
+    repeating-linear-gradient(0deg,transparent 0,transparent 4px,rgba(255,255,255,.018) 5px);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 11px),calc(100% - 11px) 100%,10px 100%,0 calc(100% - 10px));
+  box-shadow:
+    inset 0 0 20px rgba(255,255,255,.028),
+    inset 0 0 0 1px rgba(255,255,255,.025),
+    0 0 26px color-mix(in srgb,var(--accent) 10%,transparent);
+  animation:corpNewsFall 19s linear infinite;
+}
+.corp-stream .corp-news:after{
+  content:"";position:absolute;left:10px;top:10px;bottom:10px;width:26px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent) 7%,transparent));
+  border-right:1px solid color-mix(in srgb,var(--accent) 26%,transparent);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+.corp-stream .corp-news .corp-brand-glyph{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:2;
+  width:20px;height:20px;display:grid;place-items:center;color:var(--accent);
+  filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 38%,transparent));
+}
+.corp-stream .corp-news .corp-brand-code{
+  position:absolute;left:7px;bottom:13px;z-index:2;
+  font:900 7px var(--mono-font);letter-spacing:.16em;color:var(--accent);
+  writing-mode:vertical-rl;transform:rotate(180deg);opacity:.72;
+}
+.corp-stream .corp-news .corp-news-ghost{
+  position:absolute;right:9px;bottom:6px;font:900 28px var(--corp-font);letter-spacing:.02em;
+  color:color-mix(in srgb,var(--accent) 18%,transparent);opacity:.6;pointer-events:none;
+}
+.corp-stream.right .corp-news{border-left:1px solid color-mix(in srgb,var(--accent2) 34%,transparent);border-right:3px solid var(--accent2);box-shadow:inset 0 0 18px rgba(255,255,255,.02),0 0 24px color-mix(in srgb,var(--accent2) 9%,transparent);animation-name:corpNewsFallReverse}
+.corp-stream .corp-news:before,.corp-stream .corp-news:after{content:"";position:absolute;width:14px;height:14px;border-color:color-mix(in srgb,var(--accent) 55%,transparent);border-style:solid;opacity:.75}
+.corp-stream .corp-news:before{left:5px;top:5px;border-width:1px 0 0 1px}.corp-stream .corp-news:after{right:5px;bottom:5px;border-width:0 1px 1px 0}
+.corp-stream.right .corp-news:before,.corp-stream.right .corp-news:after{border-color:color-mix(in srgb,var(--accent2) 55%,transparent)}
+.corp-stream .corp-news .corp-news-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font:900 11px var(--corp-font);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.corp-stream.right .corp-news .corp-news-head{color:var(--accent2)}
+.corp-stream .corp-news .corp-news-tag{font:8px var(--mono-font);color:var(--muted);letter-spacing:.12em;white-space:nowrap}
+.corp-stream .corp-news .corp-news-line{height:1px;margin:7px 0;background:linear-gradient(90deg,var(--accent),transparent);opacity:.42}
+.corp-stream.right .corp-news .corp-news-line{background:linear-gradient(90deg,var(--accent2),transparent)}
+.corp-stream .corp-news .corp-news-body{font:700 8.6px var(--mono-font);line-height:1.55;letter-spacing:.07em;color:#d8dee7;text-transform:uppercase;opacity:.9}
+.corp-stream .corp-news .corp-news-meta{display:flex;justify-content:space-between;gap:7px;margin-top:7px;font:8px var(--mono-font);color:var(--muted);letter-spacing:.08em}
+.corp-stream .corp-news .corp-dot{width:5px;height:5px;background:var(--accent);box-shadow:0 0 8px var(--accent);display:inline-block;margin-right:4px}
+.corp-stream.right .corp-news .corp-dot{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+.corp-stream .corp-pulse{position:absolute;left:50%;width:82px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 13px var(--accent);opacity:.22;animation:corpPulseFall 8s linear infinite}
+.corp-stream.right .corp-pulse{background:linear-gradient(90deg,transparent,var(--accent2),transparent);box-shadow:0 0 13px var(--accent2)}
+@keyframes corpNewsFall{0%{top:-155px;opacity:0}8%{opacity:1}22%{top:18%}58%{top:59%;opacity:.95}92%{top:104%;opacity:.18}100%{top:116%;opacity:0}}
+@keyframes corpNewsFallReverse{0%{top:-155px;opacity:0}8%{opacity:1}36%{top:34%}71%{top:72%;opacity:.9}92%{top:104%;opacity:.14}100%{top:116%;opacity:0}}
+@keyframes corpPulseFall{0%{top:-40px;opacity:0}15%{opacity:.5}85%{opacity:.2}100%{top:106%;opacity:0}}
+.corp-stream .corp-news:nth-child(1){animation-delay:-1s}.corp-stream .corp-news:nth-child(2){animation-delay:-6s}.corp-stream .corp-news:nth-child(3){animation-delay:-11s}.corp-stream .corp-news:nth-child(4){animation-delay:-16s}
+.corp-stream .corp-pulse:nth-of-type(2){animation-delay:-2s}.corp-stream .corp-pulse:nth-of-type(4){animation-delay:-5s}.corp-stream .corp-pulse:nth-of-type(6){animation-delay:-8s}
+
+/* BOOT STRIPS + HUD REFINEMENT */
+#boot-screen .boot-scan{animation-duration:7.8s;opacity:.68}
+#boot-screen .boot-sweep{width:3px;opacity:.62;animation-duration:10.8s;box-shadow:0 0 18px var(--accent),0 0 56px color-mix(in srgb,var(--accent) 45%,transparent)}
+#boot-screen .boot-shell{
+  width:min(1120px,92vw);padding:30px 34px 26px;gap:18px;
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  background:linear-gradient(180deg,rgba(7,9,12,.36),rgba(3,4,6,.18));
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);
+  box-shadow:inset 0 0 45px rgba(0,0,0,.38),0 0 55px color-mix(in srgb,var(--accent) 6%,transparent);
+}
+#boot-screen .boot-shell:before,#boot-screen .boot-shell:after{content:"";position:absolute;pointer-events:none;width:52px;height:52px;border-color:color-mix(in srgb,var(--accent) 58%,transparent);border-style:solid;opacity:.72}
+#boot-screen .boot-shell:before{left:10px;top:10px;border-width:1px 0 0 1px}
+#boot-screen .boot-shell:after{right:10px;bottom:10px;border-width:0 1px 1px 0}
+#boot-screen .boot-topline{padding:0 6px 8px;border-bottom:1px solid color-mix(in srgb,var(--accent) 15%,transparent)}
+#boot-screen .boot-mark{margin-top:4px}
+#boot-screen .boot-title{letter-spacing:.18em}
+#boot-screen .boot-sub{letter-spacing:.3em}
+#boot-screen .boot-bar-wrap{padding:14px 16px;border-top:1px solid color-mix(in srgb,var(--accent2) 18%,transparent);background:linear-gradient(180deg,rgba(0,0,0,.44),rgba(0,0,0,.28))}
+#boot-screen .boot-code-frame{box-shadow:inset 0 0 52px rgba(0,0,0,.72),0 0 30px color-mix(in srgb,var(--accent) 6%,transparent)}
+#boot-screen .boot-console{padding:8px 4px 0;border-top:1px solid rgba(255,255,255,.045)}
+@media(max-width:1050px){.corp-stream{width:148px}.corp-stream .corp-news{width:126px;height:74px}.corp-stream .corp-news .corp-news-head{font-size:8px}.corp-stream .corp-news .corp-news-body{font-size:8px}}
+@media(max-width:740px){.corp-stream{display:none}#boot-screen .boot-shell{padding:22px 16px 18px}}
+
+/* ARASAKA EMBLEM SIDE INSTALLATION */
+#boot-screen .boot-ars-sigil{position:absolute;top:50%;width:clamp(220px,22vw,390px);aspect-ratio:1;transform:translateY(-50%);z-index:2;pointer-events:none;opacity:.72;mix-blend-mode:screen;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 32%,transparent)) drop-shadow(0 0 48px color-mix(in srgb,var(--accent) 20%,transparent));}
+#boot-screen .boot-ars-sigil.left{left:clamp(12px,3.4vw,74px);animation:bootArsFloatL 7.8s ease-in-out infinite}
+#boot-screen .boot-ars-sigil.right{right:clamp(12px,3.4vw,74px);animation:bootArsFloatR 8.4s ease-in-out infinite}
+#boot-screen .boot-ars-sigil img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.38;filter:contrast(1.08) saturate(1.08)}
+#boot-screen .boot-ars-sigil:before{content:"";position:absolute;inset:7%;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%);box-shadow:inset 0 0 35px color-mix(in srgb,var(--accent) 8%,transparent),0 0 26px color-mix(in srgb,var(--accent) 11%,transparent);animation:bootArsFrame 6s linear infinite}
+#boot-screen .boot-ars-sigil:after{content:"ARASAKA // CORPORATE SIGIL // NIGHT CITY";position:absolute;left:7%;right:7%;bottom:4%;font:700 9px var(--mono-font,monospace);letter-spacing:.12em;text-align:center;color:color-mix(in srgb,var(--accent2) 72%,#fff);opacity:.7;text-shadow:0 0 10px color-mix(in srgb,var(--accent2) 26%,transparent)}
+#boot-screen .boot-ars-sigil .ars-scan{position:absolute;left:10%;right:10%;top:8%;height:20%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 28%,transparent),transparent);filter:blur(8px);opacity:.7;animation:bootArsScan 4.1s linear infinite}
+#boot-screen .boot-ars-sigil .ars-c{position:absolute;width:22px;height:22px;border-color:color-mix(in srgb,var(--accent2) 48%,transparent);border-style:solid;opacity:.74}
+#boot-screen .boot-ars-sigil .ars-c.tl{left:3%;top:3%;border-width:1px 0 0 1px}
+#boot-screen .boot-ars-sigil .ars-c.tr{right:3%;top:3%;border-width:1px 1px 0 0}
+#boot-screen .boot-ars-sigil .ars-c.bl{left:3%;bottom:3%;border-width:0 0 1px 1px}
+#boot-screen .boot-ars-sigil .ars-c.br{right:3%;bottom:3%;border-width:0 1px 1px 0}
+@keyframes bootArsFloatL{0%,100%{transform:translateY(-50%) translateX(0) scale(1);opacity:.58}50%{transform:translateY(calc(-50% - 9px)) translateX(7px) scale(1.025);opacity:.76}}
+@keyframes bootArsFloatR{0%,100%{transform:translateY(-50%) translateX(0) scale(1);opacity:.58}50%{transform:translateY(calc(-50% - 8px)) translateX(-7px) scale(1.022);opacity:.76}}
+@keyframes bootArsFrame{to{transform:rotate(360deg)}}
+@keyframes bootArsScan{from{transform:translateY(-130%)}to{transform:translateY(560%)}}
+@media(max-width:1120px){#boot-screen .boot-ars-sigil{width:clamp(170px,20vw,290px);opacity:.48}}
+@media(max-width:800px){#boot-screen .boot-ars-sigil{display:none}}
+@media(prefers-reduced-motion:reduce){#boot-screen .boot-ars-sigil{animation:none!important}#boot-screen .boot-ars-sigil:before,#boot-screen .boot-ars-sigil .ars-scan{animation:none!important}}
+

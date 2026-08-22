@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARASAKA // STUDY DIVISION — 11 класс</title>
+<meta content="#ff0033" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="data:application/manifest+json,%7B%22name%22%3A%22ARASAKA%20%2F%2F%20Study%20Division%22%2C%22short_name%22%3A%22ARASAKA%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309080a%22%2C%22theme_color%22%3A%22%23ff0033%22%7D" rel="manifest"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="00-foundation.css" rel="stylesheet"/><link href="10-components.css" rel="stylesheet"/><link href="20-analytics.css" rel="stylesheet"/><link href="30-settings.css" rel="stylesheet"/><link href="40-corp-hud.css" rel="stylesheet"/><link href="50-achievements.css" rel="stylesheet"/><link href="60-performance.css" rel="stylesheet"/><link href="70-radial.css" rel="stylesheet"/><link href="80-fixes.css" rel="stylesheet"/><link href="90-widgets.css" rel="stylesheet"/><link href="85-progression.css" rel="stylesheet"/><meta content="dark" name="color-scheme"/></head>
+<body>
+<!-- CYBERPUNK BOOT SCREEN -->
+<div aria-label="System initialization" id="boot-screen">
+<div aria-hidden="true" class="boot-ars-sigil left"><img alt="" src="arasaka-sigil.png"/><span class="ars-scan"></span><span class="ars-c tl"></span><span class="ars-c tr"></span><span class="ars-c bl"></span><span class="ars-c br"></span></div>
+<div aria-hidden="true" class="boot-ars-sigil right"><img alt="" src="arasaka-sigil.png"/><span class="ars-scan"></span><span class="ars-c tl"></span><span class="ars-c tr"></span><span class="ars-c bl"></span><span class="ars-c br"></span></div>
+<div class="boot-grid"></div>
+<div class="boot-scan"></div>
+<div class="boot-sweep"></div>
+<div class="boot-vignette"></div>
+<div class="boot-corners"><i></i><i></i><i></i><i></i></div>
+<div class="boot-shell">
+<div aria-label="Boot phases" class="boot-phase-strip"><span class="boot-phase active" data-phase="1"><b>01</b><em>BIOS / SYSTEM CHECK</em></span><i></i><span class="boot-phase" data-phase="2"><b>02</b><em>CORP NETWORK</em></span><i></i><span class="boot-phase" data-phase="3"><b>03</b><em>USER LOAD</em></span></div>
+<div class="boot-topline"><span id="bootCorp">CORPORATE NETWORK</span><span id="bootClock">00:00:00</span></div>
+<div class="boot-mark"><span>A</span></div>
+<div class="boot-title">SYSTEM INITIALIZATION</div>
+<div class="boot-jp-line">学習部門 // ナイトシティ教育ネット</div><div class="boot-sub" id="bootThemeLabel">ARASAKA // SECURE STUDY DIVISION</div><div class="boot-jp-mini">学業解析端末 · 成績同期 · 進捗制御</div>
+<div class="boot-phase-panel" id="bootPhasePanel"><div><strong id="bootPhaseTitle">BIOS // HARDWARE HANDSHAKE</strong><span id="bootPhaseDesc">Verifying memory, kernel integrity and terminal bus.</span></div><div class="boot-phase-readout" id="bootPhaseReadout">CHECK 01 // PASSIVE SCAN</div></div>
+<div class="boot-status"><span><i></i>NEURAL LINK</span><span><i></i>DATA CORE</span><span><i></i>USER PROFILE</span><span><i></i>NETWORK</span></div>
+<div class="boot-bar-wrap">
+<div class="boot-bar-head"><span id="bootStage">INITIALIZING SYSTEM...</span><span id="bootPercent">0%</span></div>
+<div class="boot-bar"><i id="bootProgress"></i></div>
+</div>
+<div class="boot-code-frame">
+<div class="boot-code" id="bootCode"></div>
+</div>
+<div class="boot-console"><span id="bootConsoleLeft">&gt; establishing secure session...</span><span class="boot-jp-badge"><i></i> 学習端末 // SECURE EDUCATION NODE</span><span class="live" id="bootLive">LIVE // SYSTEM</span></div>
+</div>
+<div class="boot-flash"></div>
+</div>
+<div aria-hidden="true" class="profile-edit-overlay" id="profileEditOverlay">
+<div class="profile-edit-modal">
+<button aria-label="Закрыть" class="profile-edit-close" id="profileEditClose" type="button">×</button>
+<div class="profile-edit-kicker">// IDENTITY OVERRIDE</div>
+<div class="profile-edit-title">EDIT PROFILE</div>
+<div class="profile-edit-grid">
+<div class="profile-edit-avatar"><div class="profile-avatar profile-avatar-small" id="profileEditPreview"><img alt="" id="profileEditPreviewImg"/><svg id="profileEditPreviewFallback" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.4-4 4-6 7-6s5.6 2 7 6"></path></svg></div><button class="btn" id="profileAvatarPick" type="button">LOAD AVATAR</button><input accept="image/*" hidden="" id="profileAvatarFile" type="file"/></div>
+<div class="profile-edit-fields">
+<div class="field"><label>CALLSIGN / NICKNAME</label><input autocomplete="off" id="profileNicknameInput" maxlength="24" placeholder="STUDENT"/></div>
+<div class="field"><label>PROFILE ID</label><input autocomplete="off" id="profileIdInput" maxlength="16" placeholder="NC-0001"/></div>
+<div class="profile-edit-note">Изменения сохраняются локально на этом устройстве. Аватар автоматически сжимается перед сохранением.</div>
+</div>
+</div>
+<div class="profile-edit-footer"><span>LOCAL // ENCRYPTED PROFILE DATA</span><div><button class="btn" id="profileEditCancel" type="button">CANCEL</button><button class="btn primary" id="profileEditSave" type="button">SAVE IDENTITY</button></div></div>
+</div>
+</div>
+<div aria-hidden="true" aria-live="polite" id="achievement-overlay">
+<div class="ach-grid"></div><div class="ach-rays"></div><div class="ach-scan"></div><div class="ach-noise"></div>
+<div class="ach-reward">
+<div class="ach-kicker">// SECURE CHANNEL · NEW REWARD</div>
+<div class="ach-emblem" id="achRewardIcon"></div>
+<div class="ach-reward-title">ДОСТИЖЕНИЕ ПОЛУЧЕНО</div>
+<div class="ach-reward-name" id="achRewardName">—</div>
+<div class="ach-reward-desc" id="achRewardDesc">—</div>
+<div class="ach-reward-meta"><span id="achRewardRarity">RARE</span><span id="achRewardCode">ACH-000</span></div>
+<div class="ach-progress-shell"><i id="achRewardProgress"></i></div>
+<div class="ach-progress-meta"><span>ACHIEVEMENT STATUS</span><span id="achRewardPercent">0%</span></div>
+<div class="ach-complete-stamp">✓ ACHIEVEMENT COMPLETE</div>
+<div class="ach-reward-hint" id="achRewardHint">СИНХРОНИЗАЦИЯ НАГРАДЫ...</div>
+<div class="ach-reward-actions">
+<button class="btn primary" id="achContinueBtn">ПРОДОЛЖИТЬ</button>
+<button class="btn undo-ach" id="achUndoBtn">ОТМЕНИТЬ ПОЛУЧЕНИЕ</button>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="corp-stream left" id="corpStreamLeft"></div>
+<div aria-hidden="true" class="corp-stream right" id="corpStreamRight"></div>
+<div class="app">
+<header class="topbar">
+<div class="brand">
+<div class="logo"><svg class="icon" style="width:20px;height:20px" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 6h8M8 10h8M8 14h5"></path></svg></div>
+<div><div class="brand-title" id="brandCorpName">ARASAKA CORP</div><div class="brand-sub" id="brandCorpSub">STUDY DIVISION · 11 класс · BY-10</div></div>
+<span class="corp-tag" style="margin-left:6px">ONLINE</span>
+</div>
+<div class="top-actions">
+<select class="filter" id="quarterSelect" style="height:40px;font-weight:800" title="Фильтр по четверти"></select>
+<button class="btn" id="quarterSettingsBtn" title="Настроить даты четвертей"><svg class="icon" viewbox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg></button>
+<button class="btn primary" id="themeBtn"><svg class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>Тема</button>
+<button class="btn" id="backgroundBtn"><svg class="icon" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path></svg>Фон</button>
+<input accept="image/*" id="backgroundFile" style="display:none" type="file"/>
+<button class="btn" id="pdfReportBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path><path d="M14 3v6h6"></path><path d="M9 13h6M9 17h4"></path></svg>Отчёт PDF</button>
+<button class="btn" id="exportBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Экспорт</button>
+<button class="btn" id="copyBtn"><svg class="icon" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Копировать</button>
+<button class="btn" id="importBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>Импорт</button>
+<input accept="application/json" id="importFile" style="display:none" type="file"/>
+<button class="btn danger" id="clearBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path></svg>Очистить</button>
+</div>
+</header>
+<div aria-hidden="true" class="jp-main-ribbon"><div class="jp-primary"><span class="jp-led"></span>学習端末 // 学業解析ネットワーク</div><div class="jp-kanji">学習部門 · 成績同期</div><div class="jp-side">NC / 教育データ回線 // ONLINE</div></div>
+<div aria-hidden="true" class="jp-main-rails"><div class="jp-main-rail left"><div class="jp-rail-label">学習記録 · 夜市教育網 · 端末同期</div><div class="jp-rail-mini">SYSTEM / ACADEMIC NODE / 01</div></div><div class="jp-main-rail right"><div class="jp-rail-label">成績解析 · 進捗管理 · 目標達成</div><div class="jp-rail-mini">STATUS / ONLINE / 07</div></div></div>
+<nav aria-label="Основная навигация" class="tabs">
+<button class="tab nav-profile" data-page="profile"><svg class="icon" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.4-4 4-6 7-6s5.6 2 7 6"></path><path d="M3 12h2M19 12h2"></path></svg><span>PROFILE</span></button>
+<button class="tab active" data-page="dashboard"><svg class="icon" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path></svg><span>Обзор</span></button>
+<button class="tab" data-page="marks"><svg class="icon" viewbox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3Z"></path><path d="m9 8 2 2 4-4"></path></svg><span>Оценки</span></button>
+<button class="tab" data-page="charts"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path></svg><span>Графики</span></button>
+<button class="tab" data-page="analytics"><svg class="icon" viewbox="0 0 24 24"><path d="M4 19h16"></path><path d="M7 16v-3M12 16V8M17 16V5"></path><path d="M4 4h16v16H4z"></path></svg><span>Аналитика</span></button>
+<button class="tab" data-page="goals"><svg class="icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><path d="m17.5 6.5 3-3"></path><path d="M20 3h1v1"></path></svg><span>Миссии</span></button>
+<button class="tab" data-page="records"><svg class="icon" viewbox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="M8 3v4M16 3v4M7 11h10M7 15h6"></path></svg><span>Периоды</span></button>
+<button class="tab" data-page="achievements"><svg class="icon" viewbox="0 0 24 24"><path d="m12 2 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 8.6l6.2-.9L12 2Z"></path></svg><span>Достижения</span></button>
+<button class="tab" data-page="settings"><svg class="icon" viewbox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg><span>Настройки</span></button>
+</nav>
+<section class="page" id="profile">
+<div class="profile-shell">
+<div class="profile-card panel">
+<div class="profile-avatar" id="profileAvatar"><img alt="" id="profileAvatarImg"/><svg id="profileAvatarFallback" viewbox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.4-4 4-6 7-6s5.6 2 7 6"></path><path d="M3 12h2M19 12h2"></path></svg><button class="profile-avatar-edit" id="profileAvatarEdit" title="Изменить аватар" type="button"><span>+</span></button></div>
+<div>
+<div class="profile-kicker">// STUDENT IDENTITY NODE · SECURE PROFILE</div>
+<div class="profile-name">STUDENT</div>
+<div class="profile-sub" id="profileSubline">CLASS-A / NIGHT CITY EDUCATION NETWORK</div>
+<div class="profile-actions"><button class="btn primary" id="profileEditBtn" type="button">EDIT IDENTITY</button><span class="profile-id-code" id="profileIdCode">ID // NC-0001</span></div>
+<div class="profile-stats">
+<div class="profile-stat"><div class="label">LEVEL</div><div class="value" id="profileLevelStat">1</div></div>
+<div class="profile-stat"><div class="label">AVG</div><div class="value" id="profileAvgStat">—</div></div>
+<div class="profile-stat"><div class="label">STREET CRED</div><div class="value" id="profileCredStat">0%</div></div>
+</div>
+</div>
+</div>
+<div class="profile-xp-card panel">
+<div class="profile-xp-head"><div><div class="profile-level-label">CORPO RANK PROTOCOL</div><div class="profile-level" id="profileLevel">1 <small>LVL</small></div></div><div class="profile-xp-ring" id="profileXpRing"><span id="profileXpPct">0%</span></div></div>
+<div class="profile-xp-value" id="profileXpValue">XP 0 / 500</div>
+<div class="profile-xp-bar"><i id="profileXpBar"></i></div>
+<div class="profile-xp-foot"><span id="profileXpToNext">500 XP to next rank</span><span id="profileXpTotal">TOTAL 0 XP</span></div>
+<div class="profile-levelup" id="profileLevelup" style="display:none">LEVEL-UP EVENT DETECTED // NEW RANK UNLOCKED</div>
+</div>
+<div class="profile-corp-card panel">
+<div><div class="profile-corp-logo"><svg viewbox="0 0 24 24"><circle cx="12" cy="8" r="3"></circle><circle cx="7.3" cy="13.1" r="3"></circle><circle cx="16.7" cy="13.1" r="3"></circle><path d="M12 11v8M8.8 15.5 12 19l3.2-3.5"></path></svg></div><div class="profile-corp-name" id="profileCorpName">ARASAKA</div><div class="profile-rank" id="profileCorpRank">CLASS-A // OPERATIVE</div></div>
+<div><div class="profile-cred"><span>CORPORATE REPUTATION</span><b id="profileCredLabel">0%</b></div><div class="profile-cred-bar"><i id="profileCredBar"></i></div></div>
+</div>
+</div>
+<div class="profile-panels">
+<div class="panel profile-panel"><div class="panel-head"><div><div class="panel-title">XP BREAKDOWN</div><div class="panel-sub">Опыт рассчитывается из реальной учебной активности и открытых достижений.</div></div></div><div id="profileXpBreakdown"></div></div>
+<div class="panel profile-panel"><div class="panel-head"><div><div class="panel-title">CURRENT STATUS</div><div class="panel-sub">Автоматическая оценка состояния профиля.</div></div></div><div id="profileStatus"></div></div>
+</div>
+<div class="panel profile-panel profile-stats-core-panel"><div class="panel-head"><div><div class="panel-title">CHARACTER STATS</div><div class="panel-sub">Учебные характеристики рассчитываются из реальной активности профиля.</div></div></div><div id="characterStatsGrid" class="character-stats-grid"></div></div>
+<div class="panel profile-panel"><div class="panel-head"><div><div class="panel-title">PERK MODULES</div><div class="panel-sub">Активный модуль влияет на награды операций, не меняя уже накопленный XP.</div></div></div><div id="perkGrid" class="perk-grid"></div></div>
+</section>
+<section class="page active" id="dashboard">
+<div class="corp-hero" id="corpHero">
+<div class="corp-hero-main"><div class="corp-hero-kicker" id="corpHeroKicker">// ACTIVE CORPORATION</div><div class="corp-hero-title" id="corpHeroTitle">ARASAKA</div><div class="corp-hero-tagline" id="corpHeroTagline">PRECISION · DISCIPLINE · CONTROL</div></div>
+<div class="corp-hero-center"><div class="corp-hero-orbit"></div><div class="corp-hero-sigil" id="corpHeroSigil"></div></div>
+<div class="corp-hero-grid"><div><span>DOCTRINE</span><b id="corpHeroDoctrine">ACADEMIC PRECISION</b></div><div><span>NETWORK</span><b id="corpHeroNetwork">NC / SECURE</b></div><div><span>RANK</span><b id="corpHeroRank">NOVICE</b></div><div><span>SIGNAL</span><b id="corpHeroSignal">STABLE</b></div></div>
+</div>
+<div class="panel reminder-widget" id="reminderWidget" style="display:none"><div class="panel-head"><div><div class="panel-title" id="reminderTitle">// STREAK MEMO</div><div class="panel-sub" id="reminderText">Загрузка...</div></div><button class="btn" id="reminderEnableBtn" type="button">🔔 Включить напоминания</button></div></div>
+<div class="grid4" id="metrics"></div><div class="spacer"></div>
+<div class="panel dashboard-feed-panel">
+<div class="panel-head"><div><div class="panel-title">LIVE NETWORK FEED</div><div class="panel-sub">Системные события учебного профиля в реальном времени.</div></div><span class="corp-tag">STREAM</span></div>
+<div class="event-feed compact" id="dashboardEventFeed"></div>
+</div>
+<div class="kpi-breakdown" id="kpiBreakdown"></div>
+<div class="layout2">
+<div class="panel"><div class="panel-head"><div><div class="panel-title">Средние по предметам</div><div class="panel-sub">Цвет показывает текущий уровень и помогает быстро заметить слабые места.</div></div><button class="btn" id="addFromDash">Добавить оценку</button></div><div id="subjectFilterBanner"></div><div class="section-grid" id="subjectCards"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">Умный обзор</div><div class="panel-sub">Автоматически обновляется после каждой оценки.</div></div></div><div class="quick-list" id="quickList"></div></div>
+</div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">Цель на ближайшие 30 дней</div><div class="panel-sub">Сравнение текущей динамики с твоей целью.</div></div><div class="pill" id="trendPill">нет данных</div></div><div id="forecastBox"></div></div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📝 Результаты РТ / ЦЭ / ЦТ</div><div class="panel-sub">Шкала 0–100. Эти результаты справочные и не влияют ни на средний балл по предмету, ни на общий средний балл.</div></div></div>
+<div class="rec-grid" id="examCards"></div>
+<div class="spacer"></div>
+<div class="quick-list" id="examRecordsList"></div>
+</div>
+</section>
+<section class="page" id="marks">
+<div class="panel">
+<div class="panel-head"><div><div class="panel-title">Добавить оценку</div><div class="panel-sub">Можно хранить обычные оценки, контрольные, лабораторные, РТ и ЦЭ.</div></div></div>
+<div class="form-grid">
+<div class="field"><label>Дата</label><input id="date" type="date"/></div>
+<div class="field"><label>Предмет</label><select id="subject"></select></div>
+<div class="field"><label>Тип работы</label><select id="type"><option>Обычная</option><option>Контрольная</option><option>Самостоятельная</option><option>Лабораторная</option><option>Практическая</option><option>РТ</option><option>ЦЭ</option><option>ЦТ</option><option>Домашняя</option></select></div>
+<div class="field"><label>Балл <span class="small" id="scoreHint" style="text-transform:none;font-weight:600;color:var(--muted)"></span></label><div class="voice-input-row"><input id="score" max="10" min="1" placeholder="1–10" step="1" type="number"/><button aria-label="Голосовой ввод балла" class="btn voice-mic-btn" id="voiceScoreBtn" title="Назвать балл голосом" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v4M9 22h6"></path></svg></button></div></div>
+<button class="btn primary" id="addBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Добавить</button>
+<button class="btn" id="cancelEditBtn" style="display:none"><svg class="icon" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>Отмена</button>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">Журнал оценок</div><div class="panel-sub">Цвет балла — по твоим диапазонам оценивания (вкладка «Настройки»).</div></div><div class="filters"><select class="filter" id="markSubject"></select><select class="filter" id="markType"><option value="all">Все типы</option><option>Обычная</option><option>Контрольная</option><option>Самостоятельная</option><option>Лабораторная</option><option>Практическая</option><option>РТ</option><option>ЦЭ</option><option>ЦТ</option><option>Домашняя</option></select></div></div><div class="legend-row" id="markLegend"></div><div class="table-wrap"><div class="table"><div class="tr head"><div>Дата</div><div>Предмет</div><div>Тип</div><div>Балл</div><div></div></div><div id="recordsTable"></div></div></div></div>
+</section>
+<section class="page" id="charts">
+<div class="panel">
+<div class="panel-head"><div><div class="panel-title">Профессиональная аналитика</div><div class="panel-sub">Плавные тренды, скользящее среднее, цели, зоны и подробные показатели.</div></div><button class="chart-style-btn" id="graphStyleBtn">🎨 Стиль графиков</button></div>
+<div class="filters"><select class="filter" id="chartSubject"></select><select class="filter" id="chartPeriod"><option value="all">Все оценки</option><option value="10">Последние 10</option><option value="20">Последние 20</option><option value="30">Последние 30</option><option value="60">Последние 60</option></select><select class="filter" id="chartRange"><option value="all">Весь год</option><option value="180">Последние 180 дней</option><option value="90">Последние 90 дней</option><option value="30">Последние 30 дней</option></select><select class="filter" id="chartMode"><option value="score">Балл</option><option value="delta">Отклонение от среднего</option><option value="targetGap">Отклонение от цели</option></select></div>
+<div class="chart-toolbar"><button class="chart-toggle active" id="toggleSmooth">〰 Сглаживание</button><button class="chart-toggle active" id="toggleTarget">🎯 Цель</button><button class="chart-toggle" id="togglePoints">• Точки</button><span class="spacer-right"></span><span class="small" id="chartStateText"></span></div>
+<div class="chart-kpi" id="chartKpi"></div>
+<div class="canvas-wrap" style="height:390px"><canvas id="lineChart"></canvas></div>
+</div>
+<div class="spacer"></div>
+<div class="chart-grid">
+<div class="panel chart-card"><div class="panel-head"><div><div class="panel-title">Средние по предметам</div><div class="panel-sub">Средний балл и объём данных.</div></div></div><div class="canvas-wrap" style="height:390px"><canvas id="barChart"></canvas></div></div>
+<div class="panel chart-card"><div class="panel-head"><div><div class="panel-title">Распределение оценок</div><div class="panel-sub">Форма распределения от 1 до 10.</div></div></div><div class="canvas-wrap" style="height:390px"><canvas id="distChart"></canvas></div></div>
+</div>
+<div class="spacer"></div>
+<div class="chart-grid">
+<div class="panel chart-card"><div class="panel-head"><div><div class="panel-title">Нестабильность предметов</div><div class="panel-sub">Стандартное отклонение: выше = больше скачков.</div></div></div><div class="canvas-wrap" style="height:340px"><canvas id="volatilityChart"></canvas></div></div>
+<div class="panel chart-card"><div class="panel-head"><div><div class="panel-title">Динамика по месяцам</div><div class="panel-sub">Плавная линия среднего балла.</div></div></div><div class="canvas-wrap" style="height:340px"><canvas id="monthlyChart"></canvas></div></div>
+</div>
+</section>
+<section class="page" id="analytics">
+<div class="analytics-command panel"><div class="panel-head"><div><div class="panel-title">PERFORMANCE COMMAND</div><div class="panel-sub">Главные показатели сверху. Расширенная аналитика раскрывается по запросу.</div></div><button class="btn" id="analyticsAdvancedToggle" type="button">SHOW ADVANCED</button></div><div id="analyticsPriorityGrid" class="analytics-priority-grid"></div></div>
+<div id="analyticsAdvancedWrap">
+<div class="analytics-grid">
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🏆 Рейтинг предметов</div><div class="panel-sub">Средний балл + объём данных.</div></div></div><div id="ranking"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">⚠️ Где теряются баллы</div><div class="panel-sub">Учитываем низкий средний и нестабильность.</div></div></div><div id="weak"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🔥 Серии и стабильность</div><div class="panel-sub">Личные серии, стандартное отклонение и устойчивость.</div></div></div><div id="stability"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🎓 Форматы работ</div><div class="panel-sub">Отдельно сравниваем обычные, контрольные, РТ, ЦЭ и другие.</div></div></div><div id="typesAnalytics"></div></div>
+</div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📅 Heatmap учебного года</div><div class="panel-sub">Каждая клетка — один день. Чем ярче, тем выше средний балл за день.</div></div></div><div class="heatmap" id="heatmap"></div><div class="heat-info"><span>слабее</span><span>сильнее</span></div></div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🏅 Личные рекорды</div><div class="panel-sub">Считаются автоматически из твоих данных.</div></div></div><div class="rec-grid" id="recordsStats"></div></div>
+<div class="spacer"></div>
+<div class="analytics-grid">
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📅 По дням недели</div><div class="panel-sub">В какие дни оценки обычно выше или ниже.</div></div></div><div id="weekdayAnalytics"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🔮 Прогноз по предметам</div><div class="panel-sub">Направление и ожидаемая следующая оценка по тренду.</div></div></div><div id="subjectForecast"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">⚠️ Зоны риска по целям</div><div class="panel-sub">Предметы, где до цели ещё далеко.</div></div></div><div class="quick-list" id="riskList"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🏫 Сравнение по четвертям</div><div class="panel-sub">Средний балл в каждой четверти по её датам.</div></div></div><div id="quarterCompare"></div></div>
+</div>
+<div class="spacer"></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📊 Распределение по предметам</div><div class="panel-sub">Доля оценок в каждом диапазоне по каждому предмету.</div></div></div><div class="section-grid" id="subjectBandDist"></div></div>
+</div></section>
+<section class="page" id="goals">
+<div class="mission-command" id="missionCommand">
+<div class="mission-head"><div><div class="mission-kicker">// MISSION CONTROL</div><div class="mission-title">ACTIVE OPERATIONS</div><div class="mission-sub">Цели, контракты и ближайшие действия оператора. Система пересчитывает задания после каждой оценки.</div></div><div class="mission-overview" id="missionOverview"></div></div>
+<div class="mission-next panel" id="missionNext"></div>
+<div class="mission-grid" id="missionGrid"></div>
+<div class="mission-goals panel"><div class="panel-head"><div><div class="panel-title">SUBJECT OBJECTIVES</div><div class="panel-sub">Целевой средний и следующий необходимый результат.</div></div></div><div class="goal-grid" id="goalGrid"></div></div>
+</div>
+</section>
+<section class="page" id="records">
+<div class="timeline-command"><div class="timeline-head"><div><div class="mission-kicker">// JOURNAL / TIMELINE</div><div class="mission-title">STUDY CHRONICLE</div><div class="mission-sub">История учебной активности в хронологическом режиме.</div></div><div class="timeline-filters"><button class="btn timeline-filter active" data-timeline="all">ALL</button><button class="btn timeline-filter" data-timeline="grades">GRADES</button><button class="btn timeline-filter" data-timeline="milestones">MILESTONES</button></div></div><div class="timeline-feed" id="studyTimeline"></div></div>
+<div class="analytics-grid">
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📈 По месяцам</div><div class="panel-sub">Сравнение среднего балла по месяцам.</div></div></div><div id="monthlyStats"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">🔮 Прогноз</div><div class="panel-sub">Оценка направления по последним результатам.</div></div></div><div id="prediction"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">📌 Контрольные и РТ</div><div class="panel-sub">Сравниваем результаты по типу работы.</div></div></div><div id="examStats"></div></div>
+<div class="panel"><div class="panel-head"><div><div class="panel-title">⚡ Темп</div><div class="panel-sub">Сколько оценок появляется и как меняется качество.</div></div></div><div id="paceStats"></div></div>
+</div>
+</section>
+<section class="page" id="achievements">
+<div class="ach-tree-shell">
+<div class="ach-tree-head">
+<div>
+<div class="ach-eyebrow"><span class="ach-live-dot"></span> NIGHT CITY // ASCENSION ARCHIVE</div>
+<h1 class="ach-hero-title">ДЕРЕВО ДОСТИЖЕНИЙ</h1>
+<p class="ach-hero-sub">Разблокируй узлы, открывай скрытые ветви и собирай собственную карьерную линию оператора.</p>
+</div>
+<div class="ach-tree-core">
+<div class="ach-tree-core-ring"><span id="achTreePct">0%</span></div>
+<div class="ach-tree-core-meta"><span>REPUTATION</span><strong id="achTreeCount">0 / 0</strong></div>
+</div>
+</div>
+<div class="ach-tree-legend" id="achievementTreeLegend"></div>
+<div class="achievement-tree" id="achievementTree"></div>
+<aside class="achievement-detail panel" id="achievementDetail">
+<div class="panel-head"><div><div class="panel-title">Узел не выбран</div><div class="panel-sub">Выбери достижение на дереве.</div></div></div>
+<div class="ach-detail-empty">// SELECT NODE TO INSPECT<br/><span>LOCKED DATA // CLASSIFIED</span></div>
+</aside>
+</div>
+<div class="achievement-feed-wrap panel">
+<div class="panel-head"><div><div class="panel-title">LIVE EVENT FEED</div><div class="panel-sub">Последние действия оператора, достижения и изменения репутации.</div></div><span class="corp-tag">REALTIME</span></div>
+<div class="event-feed" id="achievementEventFeed"></div>
+</div>
+</section>
+<section class="page" id="settings">
+<div class="settings-command panel"><div class="panel-head"><div><div class="panel-title">SYSTEM CONFIG</div><div class="panel-sub">Настройки собраны по функциям: visual, navigation, notifications, calendar и data.</div></div><span class="corp-tag">LOCAL // CONFIG</span></div><div class="settings-category-grid"><button class="settings-jump active" data-settings-target="visual">VISUAL</button><button class="settings-jump" data-settings-target="navigation">NAVIGATION</button><button class="settings-jump" data-settings-target="notifications">NOTIFICATIONS</button><button class="settings-jump" data-settings-target="calendar">CALENDAR</button><button class="settings-jump" data-settings-target="data">DATA</button></div></div>
+<div class="settings-group" data-settings-group="visual"><div class="settings-group-title">01 // VISUAL & PERFORMANCE</div>
+<div class="panel settings-block performance-console">
+<div class="panel-head"><div><div class="panel-title">⚙ PERFORMANCE CONTROL</div><div class="panel-sub">Управление визуальной нагрузкой. Настройки сохраняются локально на этом устройстве.</div></div><span class="neo-status"><i></i><span id="perfStatusText">FULL IMMERSION</span></span></div>
+<div class="performance-levels" id="performanceLevels">
+<button class="performance-card active" data-perf="full" type="button"><b>FULL IMMERSION</b><span>Все HUD-эффекты · полная анимация · максимальный cinematic</span></button>
+<button class="performance-card" data-perf="balanced" type="button"><b>BALANCED // CITY MODE</b><span>Снижен background FX · более лёгкие потоки · мягкие анимации</span></button>
+<button class="performance-card" data-perf="performance" type="button"><b>PERFORMANCE // LOW SIGNAL</b><span>Минимум декоративных эффектов · приоритет скорости и телефона</span></button>
+</div>
+<div class="neo-toggle" style="margin-top:12px">
+<div class="neo-toggle-copy"><strong>BOOT SEQUENCE // REPEAT VISIT</strong><span>Показывать cinematic-загрузку при каждом входе. DEACTIVATED = первый запуск показывается один раз, дальше вход быстрее.</span></div>
+<button aria-pressed="false" class="neo-switch" data-on="false" id="bootRepeatToggle" type="button"><i class="neo-switch-fill"></i><span>DEACTIVATED</span></button>
+</div>
+<div class="neo-toggle">
+<div class="neo-toggle-copy"><strong>AUTO MOBILE PROFILE</strong><span>На узких экранах автоматически использовать более лёгкий режим без тяжёлых боковых потоков.</span></div>
+<button aria-pressed="true" class="neo-switch" data-on="true" id="mobileAutoToggle" type="button"><i class="neo-switch-fill"></i><span>ACTIVATED</span></button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="resetBootMemory">RESET BOOT MEMORY</button><span class="small" id="perfDeviceHint">// DEVICE PROFILE UNKNOWN</span></div>
+</div>
+<div class="panel settings-block navigation-console"><div class="panel-head"><div><div class="panel-title">NAVIGATION PROTOCOL</div><div class="panel-sub">Auto выбирает radial на desktop и tactical panels на touch-экранах.</div></div></div><div class="navigation-profiles" id="navigationProfiles"><button class="performance-card" data-nav-mode="auto" type="button"><b>AUTO ADAPTIVE</b><span>Рекомендуемый режим</span></button><button class="performance-card" data-nav-mode="radial" type="button"><b>RADIAL COMMAND</b><span>Круговое меню PROFILE</span></button><button class="performance-card" data-nav-mode="panels" type="button"><b>TACTICAL PANELS</b><span>Большие touch-friendly панели</span></button></div></div></div>
+<div class="spacer"></div>
+<div class="settings-group" data-settings-group="notifications"><div class="settings-group-title">02 // NOTIFICATIONS</div>
+<div class="panel settings-block">
+<div class="panel-head"><div><div class="panel-title">🔔 Напоминания</div><div class="panel-sub">Виджет на «Обзоре» показывает, сколько дней прошло без новой оценки. Можно также включить браузерные уведомления — они работают, пока сайт открыт хотя бы в одной вкладке (без сервера push-рассылка невозможна на статическом сайте).</div></div></div>
+<div class="neo-toggle" style="margin-top:6px">
+<div class="neo-toggle-copy"><strong>БРАУЗЕРНЫЕ УВЕДОМЛЕНИЯ</strong><span id="reminderStatusHint">Напомнит, если давно не было новых оценок.</span></div>
+<button aria-pressed="false" class="neo-switch" data-on="false" id="reminderToggle" type="button"><i class="neo-switch-fill"></i><span>DEACTIVATED</span></button>
+</div>
+<div class="field" style="margin-top:12px;max-width:260px"><label>Напоминать после (дней без оценок)</label><input id="reminderThreshold" max="14" min="1" step="1" type="number" value="2"/></div>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="settings-group" data-settings-group="calendar"><div class="settings-group-title">03 // CALENDAR & GRADING</div>
+<div class="panel settings-block">
+<div class="panel-head"><div><div class="panel-title">📅 Продолжительность четвертей</div><div class="panel-sub">Даты по умолчанию ориентировочные — поправь под расписание своей школы. Выбор четверти в шапке фильтрует все вкладки по этим датам.</div></div></div>
+<div id="quarterFields" style="display:grid;gap:10px;margin-top:6px"></div>
+<button class="btn primary" id="saveQuarters" style="margin-top:14px">Сохранить даты</button>
+</div>
+<div class="spacer"></div>
+<div class="panel settings-block">
+<div class="panel-head"><div><div class="panel-title">🎨 Диапазоны оценивания и результатов</div><div class="panel-sub">Задай свои границы: например «10 — идеально» (фиолетовый), «8–9 — хорошо» (зелёный) и т.д. Эти диапазоны красят все оценки, карточки предметов, графики и аналитику на всём сайте.</div></div></div>
+<div class="legend-row" id="bandsPreview"></div>
+<div class="band-label-hint"><span></span><span>Название</span><span>От (баллы)</span><span>Цвет</span><span></span></div>
+<div id="bandsEditor"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+<button class="btn" id="addBandBtn"><svg class="icon" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Добавить диапазон</button>
+<button class="btn primary" id="saveBandsBtn">Сохранить диапазоны</button>
+<button class="btn" id="resetBandsBtn">Сбросить по умолчанию</button>
+</div>
+</div>
+<div class="panel settings-block data-vault-mini" data-settings-group="data"><div class="panel-head"><div><div class="panel-title">DATA VAULT</div><div class="panel-sub">Быстрый доступ к резервному экспорту и импорту данных.</div></div></div><div class="data-vault-grid"><button class="btn" id="settingsExportQuick">EXPORT SNAPSHOT</button><button class="btn" id="settingsImportQuick">IMPORT DATA</button><span class="small">LOCAL // READY</span></div></div>
+</div>
+</section>
+</div>
+<div class="modal" id="themeModal"><div class="modal-box"><div class="modal-head"><div><div class="panel-title" style="font-size:20px">Оформление</div><div class="panel-sub">Выбери пресет. Все темы построены с высокой контрастностью текста.</div></div><button class="btn" id="closeTheme">Закрыть</button></div><div class="theme-grid" id="themeGrid"></div><div class="small" style="margin-top:14px">Тема сохраняется в браузере автоматически.</div></div></div>
+<div class="modal" id="backgroundModal"><div class="modal-box"><div class="modal-head"><div><div class="panel-title" style="font-size:20px">Фон сайта</div><div class="panel-sub">Загрузи любую картинку. Сайт извлечёт её палитру.</div></div><button class="btn" id="closeBackground">Закрыть</button></div><div class="image-preview" id="backgroundPreview" style="margin-top:16px"><div class="cap">Предпросмотр фона</div></div><div class="setting-row"><div><strong>Автоподбор палитры</strong><div class="small">Акцентные цвета берутся из изображения.</div></div><label class="switch"><input checked="" id="autoPalette" type="checkbox"/><span></span></label></div><div class="setting-row"><div><strong>Затемнение</strong><div class="small">Помогает тексту оставаться читаемым.</div></div><input class="slider" id="bgDim" max="90" min="35" type="range" value="72"/></div><div class="setting-row"><div><strong>Размытие</strong></div><input class="slider" id="bgBlur" max="16" min="0" type="range" value="0"/></div><div class="setting-row"><div><strong>Подстроить графики под фон</strong></div><label class="switch"><input checked="" id="bgSyncGraphs" type="checkbox"/><span></span></label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="pickBackground">Выбрать картинку</button><button class="btn" id="removeBackground">Убрать фон</button></div></div></div>
+<div class="modal" id="graphStyleModal"><div class="modal-box"><div class="modal-head"><div><div class="panel-title" style="font-size:20px">Цвета графиков</div><div class="panel-sub">Независимо от основной темы сайта.</div></div><button class="btn" id="closeGraphStyle">Закрыть</button></div><div class="graph-theme-grid" id="graphThemeGrid"></div><div class="setting-row"><div><strong>Главный цвет</strong></div><input id="graphMainColor" type="color" value="#7c5cff"/></div><div class="setting-row"><div><strong>Вторичный цвет</strong></div><input id="graphSecondColor" type="color" value="#19c7ff"/></div><div class="setting-row"><div><strong>Хорошие оценки</strong></div><input id="graphGoodColor" type="color" value="#25d695"/></div><div class="setting-row"><div><strong>Средние оценки</strong></div><input id="graphMidColor" type="color" value="#f7b83a"/></div><div class="setting-row"><div><strong>Слабые оценки</strong></div><input id="graphBadColor" type="color" value="#ff5b68"/></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="saveGraphStyle">Применить</button><button class="btn" id="resetGraphStyle">Сбросить</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="00-theme-boot.js"></script><script src="00-chart-loader.js"></script><script src="01-state.js"></script><script src="02-achievements.js"></script><script src="03-profile.js"></script><script src="04-reminders.js"></script><script src="05-voice.js"></script><script src="06-pdf-report.js"></script><script src="07-progression.js"></script><script src="10-app.js"></script></body>
+</html>
